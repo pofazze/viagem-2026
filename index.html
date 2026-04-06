@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrick & Kelly - America do Sul 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --card: #13131a;
+  --card-hover: #1a1a25;
+  --border: #2a2a3a;
+  --text: #e8e8ef;
+  --text-muted: #8888a0;
+  --accent-peru: #d4a853;
+  --accent-chile: #5ba4cf;
+  --accent-arg: #c45c5c;
+  --accent-gold: #d4a853;
+  --gradient-peru: linear-gradient(135deg, #d4a853, #b8860b);
+  --gradient-chile: linear-gradient(135deg, #5ba4cf, #3a7bd5);
+  --gradient-arg: linear-gradient(135deg, #c45c5c, #8b2252);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif { font-family: 'Playfair Display', serif; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  background: radial-gradient(ellipse at 50% 30%, rgba(212,168,83,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 70%, rgba(91,164,207,0.08) 0%, transparent 50%),
+              var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="80" opacity="0.03">%E2%9C%88</text></svg>') repeat;
+  background-size: 200px;
+  animation: float 30s linear infinite;
+}
+
+@keyframes float { to { background-position: 200px 200px; } }
+
+.hero-label {
+  font-size: 0.75rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #fff 0%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.hero-dates {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-date {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+
+.hero-date .flag { font-size: 1.5rem; margin-bottom: 0.25rem; }
+.hero-date .country { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+.hero-date .dates { font-size: 0.9rem; font-weight: 500; margin-top: 0.25rem; }
+
+/* Sections */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.country-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 3rem 1.5rem;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.country-header.peru { background: linear-gradient(135deg, rgba(212,168,83,0.15), rgba(184,134,11,0.05)); border: 1px solid rgba(212,168,83,0.2); }
+.country-header.chile { background: linear-gradient(135deg, rgba(91,164,207,0.15), rgba(58,123,213,0.05)); border: 1px solid rgba(91,164,207,0.2); }
+.country-header.argentina { background: linear-gradient(135deg, rgba(196,92,92,0.15), rgba(139,34,82,0.05)); border: 1px solid rgba(196,92,92,0.2); }
+
+.country-header .flag-big { font-size: 3rem; margin-bottom: 0.5rem; }
+.country-header h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 0.5rem; }
+.country-header .sub { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Day cards */
+.day-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s;
+}
+
+.day-card:hover { border-color: var(--accent-gold); }
+
+.day-card.birthday {
+  border-color: var(--accent-gold);
+  background: linear-gradient(135deg, rgba(212,168,83,0.08), var(--card));
+  position: relative;
+}
+
+.day-card.birthday::after {
+  content: 'ANIVERSARIO';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--accent-gold);
+  background: rgba(212,168,83,0.15);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.day-label {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.day-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.day-content { color: var(--text-muted); font-size: 0.9rem; }
+.day-content strong { color: var(--text); font-weight: 500; }
+.day-content ul { list-style: none; padding: 0; }
+.day-content li { padding: 0.3rem 0; padding-left: 1.25rem; position: relative; }
+.day-content li::before { content: ''; position: absolute; left: 0; top: 0.7rem; width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); }
+
+.day-highlight {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.day-highlight.gold { background: rgba(212,168,83,0.1); border-left: 3px solid var(--accent-gold); color: var(--accent-gold); }
+.day-highlight.blue { background: rgba(91,164,207,0.1); border-left: 3px solid var(--accent-chile); color: var(--accent-chile); }
+.day-highlight.red { background: rgba(196,92,92,0.1); border-left: 3px solid var(--accent-arg); color: var(--accent-arg); }
+
+/* City section */
+.city-section {
+  margin: 2.5rem 0;
+}
+
+.city-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.city-meta {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Hotel cards */
+.hotels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.hotel-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.hotel-card:hover { transform: translateY(-4px); border-color: var(--accent-gold); }
+
+.hotel-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.hotel-img-fallback {
+  width: 100%;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+.hotel-body { padding: 1rem; }
+.hotel-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+.hotel-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.5; }
+
+.hotel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hotel-price {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+.hotel-link {
+  font-size: 0.75rem;
+  color: var(--accent-chile);
+  text-decoration: none;
+  border: 1px solid var(--accent-chile);
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+.hotel-link:hover { background: var(--accent-chile); color: #fff; }
+
+/* Flight table */
+.flight-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.85rem;
+}
+
+.flight-table th {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.flight-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(42,42,58,0.5);
+}
+
+.flight-table tr:last-child td { border-bottom: none; }
+.flight-table .total td { font-weight: 600; border-top: 2px solid var(--accent-gold); color: var(--accent-gold); }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.badge.direct { background: rgba(91,164,207,0.15); color: var(--accent-chile); }
+.badge.stop { background: rgba(212,168,83,0.15); color: var(--accent-gold); }
+
+/* Budget */
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.budget-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.budget-card .emoji { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.budget-card .label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+.budget-card .value { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; }
+.budget-card .detail { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+.budget-total {
+  background: linear-gradient(135deg, rgba(212,168,83,0.1), rgba(91,164,207,0.05));
+  border: 1px solid rgba(212,168,83,0.3);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.budget-total .label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
+.budget-total .value { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent-gold); font-weight: 700; }
+
+/* Checklist */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.checklist .urgency {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.checklist .urgency.now { background: rgba(196,92,92,0.2); color: #e57373; }
+.checklist .urgency.soon { background: rgba(212,168,83,0.2); color: var(--accent-gold); }
+
+/* Experience cards */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.exp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.exp-card .emoji { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.exp-card .name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.25rem; }
+.exp-card .desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.exp-card .price { font-size: 0.85rem; color: var(--accent-gold); font-weight: 500; }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 3rem 0;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero-dates { flex-direction: column; align-items: center; }
+  .hotels-grid { grid-template-columns: 1fr; }
+  .budget-grid { grid-template-columns: 1fr 1fr; }
+  .day-card.birthday::after { position: static; display: inline-block; margin-bottom: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Viagem do Casal 2026</div>
+  <h1>Patrick & Kelly</h1>
+  <p class="hero-subtitle">16 noites pela America do Sul &middot; 6 a 22 de julho</p>
+  <div class="hero-dates">
+    <div class="hero-date">
+      <div class="flag">&#x1F1F5;&#x1F1EA;</div>
+      <div class="country">Peru</div>
+      <div class="dates">6 - 12 jul</div>
+    </div>
+    <div class="hero-date">
+      <div class="flag">&#x1F1E8;&#x1F1F1;</div>
+      <div class="country">Chile</div>
+      <div class="dates">12 - 17 jul</div>
+    </div>
+    <div class="hero-date">
+      <div class="flag">&#x1F1E6;&#x1F1F7;</div>
+      <div class="country">Argentina</div>
+      <div class="dates">17 - 21 jul</div>
+    </div>
+  </div>
+</section>
+
+<!-- VOOS -->
+<section class="section">
+  <div class="country-header" style="background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid var(--border);">
+    <div class="flag-big">&#x2708;&#xFE0F;</div>
+    <h2>Voos</h2>
+    <p class="sub">Todos os trechos confirmados</p>
+  </div>
+
+  <table class="flight-table">
+    <thead>
+      <tr><th>Trecho</th><th>Data</th><th>Horario</th><th>Tipo</th><th>Preco (casal)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>JPA &rarr; Lima</strong></td>
+        <td>6 jul (seg)</td>
+        <td>04:15 &rarr; 11:50</td>
+        <td><span class="badge stop">1 parada</span> LATAM</td>
+        <td>R$ 6.066</td>
+      </tr>
+      <tr>
+        <td><strong>Lima &rarr; Cusco</strong></td>
+        <td>8 jul (qua)</td>
+        <td>05:10 &rarr; 06:35</td>
+        <td><span class="badge direct">Direto</span> Sky Airline</td>
+        <td>R$ 775</td>
+      </tr>
+      <tr>
+        <td><strong>Cusco &rarr; Santiago</strong></td>
+        <td>12 jul (dom)</td>
+        <td>14:40 &rarr; 19:00</td>
+        <td><span class="badge direct">Direto</span> LATAM</td>
+        <td>R$ 2.840</td>
+      </tr>
+      <tr>
+        <td><strong>Santiago &rarr; Buenos Aires</strong></td>
+        <td>17 jul (sex)</td>
+        <td>15:20 &rarr; 18:21</td>
+        <td><span class="badge direct">Direto</span> LATAM</td>
+        <td>R$ 855</td>
+      </tr>
+      <tr>
+        <td><strong>Buenos Aires &rarr; JPA</strong></td>
+        <td>21 jul (ter)</td>
+        <td>15:35 &rarr; 02:00+1</td>
+        <td><span class="badge stop">1 parada</span> LATAM</td>
+        <td>R$ 3.179</td>
+      </tr>
+      <tr class="total">
+        <td colspan="4"><strong>Total Voos (casal)</strong></td>
+        <td><strong>R$ 13.715</strong></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== PERU ==================== -->
+<section class="section">
+  <div class="country-header peru">
+    <div class="flag-big">&#x1F1F5;&#x1F1EA;</div>
+    <h2>Peru</h2>
+    <p class="sub">6 - 12 de julho &middot; Lima, Cusco, Vale Sagrado & Machu Picchu</p>
+  </div>
+
+  <!-- LIMA -->
+  <div class="city-section">
+    <h3 class="city-title">Lima</h3>
+    <p class="city-meta">2 noites em Miraflores &middot; 6-8 jul</p>
+
+    <div class="hotels-grid">
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #f39c12, #e67e22);">&#x1F3E8;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">nhow Lima</div>
+          <div class="hotel-desc">Piscina no rooftop do 13&ordm; andar com vista pro Pacifico. O mais instagramavel de Lima, abriu em 2025.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 130-180/noite</span>
+            <a href="https://www.booking.com/hotel/pe/nhow-lima.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #3498db, #2980b9);">&#x1F3E8;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Pullman Lima Miraflores</div>
+          <div class="hotel-desc">Rooftop com piscina aquecida e vista panoramica do Pacifico. Fotos perfeitas ao por do sol.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 160-200/noite</span>
+            <a href="https://www.booking.com/hotel/pe/pullman-lima-miraflores.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">&#x1F3E8;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Hotel Antigua Miraflores</div>
+          <div class="hotel-desc">Mansao historica restaurada, visual editorial e romantico. Nota 9.5/10 Booking, cafe incluso.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 85-140/noite</span>
+            <a href="https://www.booking.com/hotel/pe/antigua-miraflores.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lima days -->
+    <div class="day-card">
+      <div class="day-label">Dia 1 &middot; 6 de julho (segunda)</div>
+      <div class="day-title">Chegada em Lima</div>
+      <div class="day-content">
+        <ul>
+          <li>Chegada 11:50 no aeroporto Jorge Chavez</li>
+          <li>Transfer privado pro hotel em Miraflores (~US$30)</li>
+          <li>Tarde: descanso + por do sol no Larcomar (shopping a beira do Pacifico)</li>
+          <li>Caminhada pelo Malecon de Miraflores</li>
+        </ul>
+        <div class="day-highlight gold">&#x1F37D;&#xFE0F; Jantar no <strong>Maido</strong> (#1 do mundo) ou <strong>Central</strong> (ex-#1) &mdash; menu degustacao ~US$200-290/pessoa. Reservar AGORA.</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 2 &middot; 7 de julho (terca)</div>
+      <div class="day-title">Lima Gastronomica</div>
+      <div class="day-content">
+        <ul>
+          <li>Almoco: <strong>La Mar</strong> (cevicheria top de Gaston Acurio)</li>
+          <li>Caminhada por Barranco (street art, Puente de los Suspiros)</li>
+          <li>Jantar: <strong>Kjolle</strong> (#9 do mundo) ou explore Miraflores</li>
+          <li>Dormir cedo &mdash; voo as 05:10 do dia seguinte!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CUSCO -->
+  <div class="city-section">
+    <h3 class="city-title">Cusco</h3>
+    <p class="city-meta">2 noites no Centro Historico / San Blas &middot; 8 e 11 jul</p>
+
+    <div class="hotels-grid">
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #d4a853, #8b6914);">&#x1F3DB;&#xFE0F;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Tariq Hotel Boutique</div>
+          <div class="hotel-desc">Posicao elevada em San Blas com vista panoramica dos telhados coloniais e montanhas. Fotos ao amanhecer incriveis.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 95-120/noite</span>
+            <a href="https://www.booking.com/hotel/pe/tariq-butique.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #b8860b, #8b6914);">&#x1F3DB;&#xFE0F;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Casa San Blas Boutique</div>
+          <div class="hotel-desc">Casona colonial restaurada com terraco-rooftop e vista para Sacsayhuman. Coracao do bairro artistico.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 95-130/noite</span>
+            <a href="https://www.booking.com/hotel/pe/sanblas.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #cd853f, #8b6914);">&#x1F3DB;&#xFE0F;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Tierra Viva Cusco Plaza</div>
+          <div class="hotel-desc">Residencia colonial sec. XVI com patio, arcos de pedra e varandas com vista direta pra Plaza de Armas.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 80-110/noite</span>
+            <a href="https://www.booking.com/hotel/pe/tierra-viva-cusco-centro.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 3 &middot; 8 de julho (quarta)</div>
+      <div class="day-title">Chegada em Cusco &mdash; Aclimatacao</div>
+      <div class="day-content">
+        <ul>
+          <li>Chegada 06:35 (Sky Airline de Lima)</li>
+          <li><strong>Repouso obrigatorio 2-3h</strong> (altitude 3.400m)</li>
+          <li>Cha de coca no hotel &mdash; legal e eficaz</li>
+          <li>Caminhada leve: Plaza de Armas + San Blas</li>
+          <li>Jantar leve &mdash; <strong>sem alcool no primeiro dia</strong></li>
+        </ul>
+        <div class="day-highlight gold">&#x26A0;&#xFE0F; Altitude 3.400m. Hidratar 2L+, cha de coca, nada aerobico. Considerar Acetazolamida (Diamox) com prescricao medica.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- VALE SAGRADO -->
+  <div class="city-section">
+    <h3 class="city-title">Vale Sagrado</h3>
+    <p class="city-meta">1-2 noites em Ollantaytambo &middot; 9-10 jul</p>
+
+    <div class="hotels-grid">
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #2ecc71, #27ae60);">&#x26FA;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Las Qolqas Eco Resort</div>
+          <div class="hotel-desc">Tendas de safari de luxo com montanhas andinas encostadas. Visual cinematografico, impossivel nao viralizar.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 150-200/noite</span>
+            <a href="https://www.booking.com/hotel/pe/las-qolqas-ecoresort-ollantaytambo-ollantaytambo.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #1abc9c, #16a085);">&#x1F33F;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Hotel Pakaritampu</div>
+          <div class="hotel-desc">Jardins exuberantes com vista para montanhas sagradas. A 2 min da estacao do trem pra Machu Picchu.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 158-190/noite</span>
+            <a href="https://www.booking.com/hotel/pe/pakaritampu-ollantaytambo.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #e67e22, #d35400);">&#x1F3E1;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Inkaterra Hacienda Urubamba</div>
+          <div class="hotel-desc">Hacienda andina em 11 hectares, trilhas privativas, horta organica. O mais "revista de viagem" da regiao.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 365-440/noite</span>
+            <a href="https://www.booking.com/hotel/pe/inkaterra-hacienda-urubamba.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card birthday">
+      <div class="day-label">Dia 4 &middot; 9 de julho (quinta)</div>
+      <div class="day-title">&#x1F382; Machu Picchu &mdash; Aniversario Patrick (32 anos)</div>
+      <div class="day-content">
+        <ul>
+          <li>Transfer Cusco &rarr; Ollantaytambo (~1h30)</li>
+          <li><strong>Trem Belmond Hiram Bingham</strong> &mdash; embarque ~09h</li>
+          <li>Cafe da manha gourmet a bordo, vagoes estilo anos 1920</li>
+          <li>Chegada em Aguas Calientes + onibus ate a cidadela</li>
+          <li>Tour guiado exclusivo por Machu Picchu</li>
+          <li><strong>Almoco no Belmond Sanctuary Lodge</strong> (dentro de MP)</li>
+          <li>Tempo livre pra fotos na cidadela</li>
+          <li>Volta de trem com jantar gourmet + open bar</li>
+        </ul>
+        <div class="day-highlight gold">&#x1F680; O dia mais epico da viagem. Tudo incluido no bilhete do Hiram Bingham: refeicoes, tour, onibus, open bar. ~US$950-1.100/pessoa.</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 5 &middot; 10 de julho (sexta)</div>
+      <div class="day-title">Vale Sagrado &mdash; Maras & Moray</div>
+      <div class="day-content">
+        <ul>
+          <li><strong>Salinas de Maras</strong> &mdash; lagoas de sal inca, cenario surreal pra fotos</li>
+          <li><strong>Moray</strong> &mdash; anfiteatro agricola circular, visual unico</li>
+          <li>Tarde: retorno a Cusco ou descanso no hotel do vale</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 6 &middot; 11 de julho (sabado)</div>
+      <div class="day-title">Cusco &mdash; Ultimo dia no Peru</div>
+      <div class="day-content">
+        <ul>
+          <li>Manha: <strong>Qorikancha</strong> (Templo do Sol) + Catedral</li>
+          <li>Compras em San Blas (alpaca, texteis, joias)</li>
+          <li><strong>Sacsayhuman</strong> (fortaleza inca, 15 min de carro)</li>
+        </ul>
+        <div class="day-highlight gold">&#x2708;&#xFE0F; Voo Cusco &rarr; Santiago as 14:40, direto, 3h20. Chega 19:00.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Peru experiences -->
+  <div class="divider"></div>
+  <h3 class="city-title">Experiencias Peru</h3>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="emoji">&#x1F682;</div>
+      <div class="name">Trem Belmond Hiram Bingham</div>
+      <div class="desc">Ida e volta Ollantaytambo-Machu Picchu. Inclui refeicoes, tour, open bar.</div>
+      <div class="price">US$ 950-1.100/pessoa &middot; ~R$ 5.500-6.400/pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="emoji">&#x1F3DB;&#xFE0F;</div>
+      <div class="name">Ingresso Machu Picchu</div>
+      <div class="desc">Comprar separado no site do Ministerio da Cultura. Esgota rapido em julho!</div>
+      <div class="price">US$ 40-53/pessoa &middot; ~R$ 230-310/pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="emoji">&#x1F37D;&#xFE0F;</div>
+      <div class="name">Jantar Maido ou Central</div>
+      <div class="desc">Menu degustacao nos melhores restaurantes do mundo. Reservar meses antes.</div>
+      <div class="price">US$ 200-350/pessoa &middot; ~R$ 1.160-2.030/pessoa</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CHILE ==================== -->
+<section class="section">
+  <div class="country-header chile">
+    <div class="flag-big">&#x1F1E8;&#x1F1F1;</div>
+    <h2>Chile</h2>
+    <p class="sub">12 - 17 de julho &middot; Santiago, neve & festa &middot; com amigos!</p>
+  </div>
+
+  <div class="city-section">
+    <h3 class="city-title">Santiago</h3>
+    <p class="city-meta">5 noites em Lastarria / Providencia &middot; 12-17 jul &middot; 2 casais</p>
+
+    <div class="hotels-grid">
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #5ba4cf, #2c3e7a);">&#x1F3D4;&#xFE0F;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">The Singular Santiago</div>
+          <div class="hotel-desc">Sky Bar no 9&ordm; andar com piscina e vista do Cerro San Cristobal. O cenario mais instagramavel de Lastarria.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 153-180/noite</span>
+            <a href="https://www.booking.com/hotel/cl/the-singular-santiago.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #3498db, #1a5276);">&#x1F3D4;&#xFE0F;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Hotel Cumbres Lastarria</div>
+          <div class="hotel-desc">Piscina no 8&ordm; andar com vista dos Andes e Cerro San Cristobal. 200m do Bellas Artes. Custo-beneficio top.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 107-140/noite</span>
+            <a href="https://www.booking.com/hotel/cl/cumbres-lastarria.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #2ecc71, #1a5276);">&#x1F3D4;&#xFE0F;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Solace Hotel Santiago</div>
+          <div class="hotel-desc">Rooftop com piscina e vista dos Andes em Providencia. Ambiente jovem, moderno, 1 bloco do metro.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 80-130/noite</span>
+            <a href="https://www.booking.com/hotel/cl/solace-santiago.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 7 &middot; 12 de julho (domingo)</div>
+      <div class="day-title">Chegada em Santiago</div>
+      <div class="day-content">
+        <ul>
+          <li>Chegada 19:00 (voo direto de Cusco)</li>
+          <li>Check-in, descanso</li>
+          <li>Jantar em Lastarria &mdash; wine bars e restaurantes a pe</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 8 &middot; 13 de julho (segunda)</div>
+      <div class="day-title">Valle Nevado &mdash; Neve + DJ + Fotos</div>
+      <div class="day-content">
+        <ul>
+          <li>Transfer Santiago &rarr; Valle Nevado (~1h30)</li>
+          <li><strong>Day use de esqui</strong> &mdash; aluguel completo (roupa + equipamento)</li>
+          <li>Fotos nas pistas &mdash; tirar as fotos que vao virar uma pira</li>
+          <li><strong>Piscina aquecida ao ar livre com DJ</strong> &mdash; o point mais instagramavel</li>
+          <li><strong>Pub Tres Puntas</strong> &mdash; musica ao vivo ate tarde</li>
+        </ul>
+        <div class="day-highlight blue">&#x1F3BF; Day use completo (lift + roupa + equip + transfer): ~US$155-200/pessoa (~R$900-1.160)</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 9 &middot; 14 de julho (terca)</div>
+      <div class="day-title">Santiago Gastronomico</div>
+      <div class="day-content">
+        <ul>
+          <li>Manha: Cerro San Cristobal ou Santa Lucia (mirantes)</li>
+          <li>Almoco: <strong>Mestizo</strong> (Parque Bicentenario, terraco com vista)</li>
+          <li>Tarde: Lastarria / Bellas Artes &mdash; cafes, galerias</li>
+          <li>Noite: <strong>Demencia</strong> (gastrobar #71 America Latina, Vitacura)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 10 &middot; 15 de julho (quarta)</div>
+      <div class="day-title">Farellones + Noite</div>
+      <div class="day-content">
+        <ul>
+          <li><strong>Farellones ou La Parva</strong> &mdash; segundo dia de neve com os amigos</li>
+          <li>Tubing, snowboard, mais fotos na neve</li>
+          <li>Jantar: <strong>Castillo Forestal</strong> (dentro de um castelo, romantico)</li>
+          <li>Bares em Providencia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 11 &middot; 16 de julho (quinta)</div>
+      <div class="day-title">Vinicolas + Compras</div>
+      <div class="day-content">
+        <ul>
+          <li>Vinicolas no Vale do Maipo ou Casablanca (~1h de Santiago)</li>
+          <li>Degustacao de vinhos chilenos</li>
+          <li>Compras em Vitacura (luxo)</li>
+          <li>Jantar: <strong>Borago</strong> (o melhor do Chile, ingredientes nativos)</li>
+        </ul>
+        <div class="day-highlight blue">&#x1F37D;&#xFE0F; Borago: menu degustacao ~US$195-215/pessoa (~R$1.130-1.247). Reservar com antecedencia.</div>
+      </div>
+    </div>
+
+    <div class="day-card birthday">
+      <div class="day-label">Dia 12 &middot; 17 de julho (sexta)</div>
+      <div class="day-title">&#x1F382; Aniversario Kelly (31 anos)</div>
+      <div class="day-content">
+        <ul>
+          <li>Manha especial &mdash; cafe da manha no hotel, presente</li>
+          <li>Opcao: ultima ida a neve (Valle Nevado VIP) ou spa</li>
+          <li>Almoco romantico: <strong>Como Agua para Chocolate</strong></li>
+        </ul>
+        <div class="day-highlight blue">&#x2708;&#xFE0F; Voo Santiago &rarr; Buenos Aires as 15:20, direto, 2h. Chega 18:21. Jantarzao de aniversario em Buenos Aires!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chile experiences -->
+  <div class="divider"></div>
+  <h3 class="city-title">Experiencias Chile</h3>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="emoji">&#x1F3BF;</div>
+      <div class="name">Day Use Valle Nevado</div>
+      <div class="desc">Lift + roupa + equipamento + transfer. Piscina com DJ inclusa!</div>
+      <div class="price">US$ 155-200/pessoa &middot; ~R$ 900-1.160/pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="emoji">&#x2744;&#xFE0F;</div>
+      <div class="name">Day Use Farellones</div>
+      <div class="desc">Opcao mais acessivel. Neve recreativa, tubing, fotos.</div>
+      <div class="price">US$ 130-165/pessoa &middot; ~R$ 755-957/pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="emoji">&#x1F37E;</div>
+      <div class="name">Jantar Borago</div>
+      <div class="desc">Melhor restaurante do Chile. Menu Endemica com ingredientes nativos.</div>
+      <div class="price">US$ 195-215/pessoa &middot; ~R$ 1.130-1.247/pessoa</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ARGENTINA ==================== -->
+<section class="section">
+  <div class="country-header argentina">
+    <div class="flag-big">&#x1F1E6;&#x1F1F7;</div>
+    <h2>Argentina</h2>
+    <p class="sub">17 - 21 de julho &middot; Buenos Aires &middot; carne, vinho & tango</p>
+  </div>
+
+  <div class="city-section">
+    <h3 class="city-title">Buenos Aires</h3>
+    <p class="city-meta">4 noites em Palermo Soho &middot; 17-21 jul</p>
+
+    <div class="hotels-grid">
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #c45c5c, #7b2d3a);">&#x1F3E8;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Fierro Hotel Buenos Aires</div>
+          <div class="hotel-desc">Design industrial-sofisticado, spa no 7&ordm; andar, adega com 2.000 rotulos no subsolo. Epicentro de Palermo Hollywood.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 160-180/noite</span>
+            <a href="https://www.booking.com/hotel/ar/fierro-boutique.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #9b59b6, #6c3483);">&#x1F3E8;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Vain Boutique Hotel</div>
+          <div class="hotel-desc">Casarao modernista dos anos 1920, terraco-piscina no rooftop. Visual de "descoberta exclusiva" no feed.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 109-140/noite</span>
+            <a href="https://www.booking.com/hotel/ar/vain-boutique.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-img-fallback" style="background: linear-gradient(135deg, #e74c3c, #922b21);">&#x1F3E8;</div>
+        <div class="hotel-body">
+          <div class="hotel-name">Magnolia Hotel Boutique</div>
+          <div class="hotel-desc">Casarao historico com jardim interno, rooftop com vinho ao por do sol. Cafe a la carte incluso.</div>
+          <div class="hotel-footer">
+            <span class="hotel-price">US$ 125-150/noite</span>
+            <a href="https://www.booking.com/hotel/ar/magnolia-boutique.html" target="_blank" class="hotel-link">Ver &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 12 &middot; 17 de julho (sexta)</div>
+      <div class="day-title">&#x1F382; Chegada &mdash; Jantar de Aniversario da Kelly</div>
+      <div class="day-content">
+        <ul>
+          <li>Chegada 18:21 (voo direto de Santiago)</li>
+          <li>Cabify pro hotel em Palermo</li>
+        </ul>
+        <div class="day-highlight red">&#x1F37D;&#xFE0F; Jantar de aniversario no <strong>Don Julio</strong> (estrela Michelin, melhor carne do planeta) ou <strong>Aramburu</strong> (2 estrelas Michelin, 18 pratos). Reservar 30-60 dias antes!</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 13 &middot; 18 de julho (sabado)</div>
+      <div class="day-title">Recoleta + Palermo</div>
+      <div class="day-content">
+        <ul>
+          <li>Cemiterio da Recoleta (tumulo da Evita, arquitetura)</li>
+          <li><strong>MALBA</strong> (Museu de Arte Latino-Americana)</li>
+          <li>Caminhada por Palermo Soho</li>
+          <li>Almoco: <strong>La Cabrera</strong> (parrilla sofisticada)</li>
+          <li>Noite: <strong>The Argentine Experience</strong> (jantar interativo &mdash; empanadas + vinhos ilimitados)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 14 &middot; 19 de julho (domingo)</div>
+      <div class="day-title">San Telmo + Tango</div>
+      <div class="day-content">
+        <ul>
+          <li><strong>Feira Plaza Dorrego</strong> (antiguidades, so domingo!) + tango nas ruas</li>
+          <li><strong>Mercado de San Telmo</strong> (1897 &mdash; comida + bares + antiguidades)</li>
+          <li>La Boca / El Caminito (casas coloridas &mdash; ir de dia, de Cabify)</li>
+        </ul>
+        <div class="day-highlight red">&#x1F483; Show de tango: <strong>Rojo Tango</strong> (Faena Hotel, ~US$200-220/pessoa com jantar) ou <strong>El Querandi</strong> (~US$100-130/pessoa)</div>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 15 &middot; 20 de julho (segunda)</div>
+      <div class="day-title">Teatro Colon + Noite Epica em Palermo</div>
+      <div class="day-content">
+        <ul>
+          <li><strong>Teatro Colon</strong> &mdash; visita guiada (um dos maiores do mundo)</li>
+          <li><strong>Palacio Barolo</strong> (tour ate o farol no topo)</li>
+          <li>Jantar: <strong>Tegui</strong> (top 50 America Latina)</li>
+          <li><strong>Gran Bar Danzon</strong> (wine bar classico)</li>
+          <li><strong>Frank's Bar</strong> (speakeasy com senha)</li>
+          <li><strong>Tres Monos</strong> (bar premiado, intimista)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-label">Dia 16 &middot; 21 de julho (terca)</div>
+      <div class="day-title">Ultimo dia &mdash; Volta pra casa</div>
+      <div class="day-content">
+        <ul>
+          <li>Cafe da manha portenho no hotel</li>
+          <li>Empanadas no <strong>El Sanjuanino</strong> (Recoleta)</li>
+          <li>Alfajores da Havanna pra levar</li>
+          <li>Compras de ultima hora</li>
+        </ul>
+        <div class="day-highlight red">&#x2708;&#xFE0F; Voo Buenos Aires &rarr; Joao Pessoa as 15:35, 1 parada, chega 02:00+1. LATAM.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Argentina experiences -->
+  <div class="divider"></div>
+  <h3 class="city-title">Experiencias Argentina</h3>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="emoji">&#x1F969;</div>
+      <div class="name">Jantar Don Julio</div>
+      <div class="desc">Estrela Michelin. Melhor parrilla do planeta. Bife de chorizo + Malbec.</div>
+      <div class="price">US$ 80-120/pessoa &middot; ~R$ 464-696/pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="emoji">&#x2B50;</div>
+      <div class="name">Jantar Aramburu</div>
+      <div class="desc">2 estrelas Michelin. Menu degustacao 18 pratos surpresa. O mais sofisticado de BsAs.</div>
+      <div class="price">US$ 80-100/pessoa &middot; ~R$ 464-580/pessoa</div>
+    </div>
+    <div class="exp-card">
+      <div class="emoji">&#x1F483;</div>
+      <div class="name">Show de Tango + Jantar</div>
+      <div class="desc">Rojo Tango (premium) ou El Querandi (classico). Jantar + show completo.</div>
+      <div class="price">US$ 100-220/pessoa &middot; ~R$ 580-1.276/pessoa</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ORCAMENTO ==================== -->
+<section class="section">
+  <div class="country-header" style="background: linear-gradient(135deg, rgba(212,168,83,0.1), rgba(196,92,92,0.05)); border: 1px solid rgba(212,168,83,0.2);">
+    <div class="flag-big">&#x1F4B0;</div>
+    <h2>Orcamento Estimado</h2>
+    <p class="sub">Casal &middot; 16 noites &middot; conforto com custo-beneficio</p>
+  </div>
+
+  <div class="budget-grid">
+    <div class="budget-card">
+      <div class="emoji">&#x2708;&#xFE0F;</div>
+      <div class="label">Voos</div>
+      <div class="value">R$ 13.715</div>
+      <div class="detail">5 trechos, casal</div>
+    </div>
+    <div class="budget-card">
+      <div class="emoji">&#x1F3E8;</div>
+      <div class="label">Hoteis</div>
+      <div class="value">R$ 10.000-16.000</div>
+      <div class="detail">16 noites, medio-alto</div>
+    </div>
+    <div class="budget-card">
+      <div class="emoji">&#x1F682;</div>
+      <div class="label">Trem Belmond</div>
+      <div class="value">R$ 11.000-12.800</div>
+      <div class="detail">2 pessoas ida e volta</div>
+    </div>
+    <div class="budget-card">
+      <div class="emoji">&#x1F37D;&#xFE0F;</div>
+      <div class="label">Gastronomia</div>
+      <div class="value">R$ 5.000-8.000</div>
+      <div class="detail">Restaurantes top + diario</div>
+    </div>
+    <div class="budget-card">
+      <div class="emoji">&#x1F3BF;</div>
+      <div class="label">Neve</div>
+      <div class="value">R$ 2.500-4.000</div>
+      <div class="detail">2 dias, 2 pessoas + transfer</div>
+    </div>
+    <div class="budget-card">
+      <div class="emoji">&#x1F483;</div>
+      <div class="label">Experiencias</div>
+      <div class="value">R$ 2.000-3.500</div>
+      <div class="detail">Tango, tours, ingressos</div>
+    </div>
+  </div>
+
+  <div class="budget-total">
+    <div class="label">Total Estimado (casal)</div>
+    <div class="value">R$ 44.000 - 58.000</div>
+    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Orcamento alvo: R$ 50.000</p>
+  </div>
+</section>
+
+<!-- ==================== CHECKLIST ==================== -->
+<section class="section">
+  <div class="country-header" style="background: linear-gradient(135deg, rgba(196,92,92,0.1), rgba(212,168,83,0.05)); border: 1px solid rgba(196,92,92,0.2);">
+    <div class="flag-big">&#x26A0;&#xFE0F;</div>
+    <h2>Reservar Agora</h2>
+    <p class="sub">Itens que esgotam em julho &mdash; nao deixar pra depois</p>
+  </div>
+
+  <ul class="checklist">
+    <li>
+      <span class="urgency now">Urgente</span>
+      <span>Ingresso Machu Picchu &mdash; site do Ministerio da Cultura do Peru (circuito 2 pode ja estar esgotado)</span>
+    </li>
+    <li>
+      <span class="urgency now">Urgente</span>
+      <span>Trem Belmond Hiram Bingham &mdash; 9 de julho (aniversario Patrick)</span>
+    </li>
+    <li>
+      <span class="urgency now">Urgente</span>
+      <span>Reserva Maido ou Central (Lima) &mdash; meses de espera</span>
+    </li>
+    <li>
+      <span class="urgency soon">Em breve</span>
+      <span>Reserva Don Julio (Buenos Aires) &mdash; 30-60 dias antes</span>
+    </li>
+    <li>
+      <span class="urgency soon">Em breve</span>
+      <span>Reserva Borago (Santiago) &mdash; reservar com antecedencia</span>
+    </li>
+    <li>
+      <span class="urgency soon">Em breve</span>
+      <span>Hoteis em todas as cidades &mdash; julho e alta temporada</span>
+    </li>
+    <li>
+      <span class="urgency soon">Em breve</span>
+      <span>Consultar medico sobre Acetazolamida (Diamox) para altitude em Cusco</span>
+    </li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem;">Patrick & Kelly &middot; America do Sul 2026</p>
+  <p>16 noites &middot; 3 paises &middot; 1 viagem inesquecivel</p>
+  <p style="margin-top: 1rem; font-size: 0.7rem; color: #555;">Gerado com Claude Code &middot; Abril 2026</p>
+</footer>
+
+</body>
+</html>
